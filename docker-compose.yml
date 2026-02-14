@@ -1,0 +1,15 @@
+services:
+  qr-manager:
+    build:
+      context: .
+      no_cache: true
+    ports:
+      - "5000:5000"
+    volumes:
+      - qr-data:/data
+    environment:
+      - DATABASE_PATH=/data/qrcodes.db
+    restart: unless-stopped
+
+volumes:
+  qr-data:
